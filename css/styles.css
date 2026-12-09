@@ -354,6 +354,8 @@ p { margin: 0 0 1em; }
 .price-grid--4 { grid-template-columns: repeat(2, 1fr); }
 .price-grid--duo { grid-template-columns: repeat(2, 1fr); }
 .dagverhuur__kop { font-size: var(--fs-h3); margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.dagverhuur__kop--eerste { margin-top: 2rem; }
+.dagverhuur__kop + .price-grid { margin-top: 1rem; }
 @media (min-width: 900px) { .price-grid--4 { grid-template-columns: repeat(4, 1fr); } }
 .price-tile--uitgelicht { background: var(--blue); box-shadow: 8px 9px 0 var(--ink); }
 
