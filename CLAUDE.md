@@ -81,7 +81,9 @@ index.html          Home — "Ken je Dees?"
 menu.html            Menu — full menu, pulled from the client's own physical menu card
 ateliers.html        Ateliers — "de makers van Dees": the 7 makers in the ateliers, with its own
                      css/ateliers.css + js/ateliers.js (see "Ateliers-pagina" below)
-werkplekken.html     Werkplekken — bureau (desk) rental: prices, perks + contact form
+werkplekken.html     Werkplekken — bureau (desk) rental: monthly prices (€200/225/250 ex btw), day
+                     rental (€40 all-in incl. 2× koffie, fris, lunch, water / €20 desk only; no
+                     own food or drink), perks + contact form
 team.html            Team (was `crew.html` / "Dees Crew"; `/crew` 301-redirects to `/team` via
                      `redirects` in vercel.json) + sollicitatie (application) form
 vergaderen.html      Vergaderen — meeting room info + booking-request contact form
