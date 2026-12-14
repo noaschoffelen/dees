@@ -49,49 +49,6 @@
     window.addEventListener("load", function () { zetHoogte(sneeuw, kop); });
   }
 
-  /* Dun laagje sneeuw onderin de header */
-  var NS = "http://www.w3.org/2000/svg";
-  if (kop) {
-    var laag = document.createElementNS(NS, "svg");
-    laag.setAttribute("class", "kerst-sneeuwlaag");
-    laag.setAttribute("viewBox", "0 0 1200 30");
-    laag.setAttribute("preserveAspectRatio", "none");
-    laag.setAttribute("aria-hidden", "true");
-    laag.innerHTML = '<path d="M0 30 L0 12.6 Q27.4 7.2 54.8 16.2 Q79.7 10.8 104.5 14.9 Q138.9 6.1 173.3 9.6 Q212.3 4.5 251.3 9.4 Q287.9 5.1 324.5 9.8 Q349.9 6.3 375.3 13.7 Q424.7 4.4 474.1 10.4 Q503.9 4.9 533.6 15.9 Q586.9 12.1 640.2 15.3 Q675.6 10.5 711.0 19.7 Q735.0 13.8 759.0 18.4 Q790.9 4.2 822.8 10.6 Q849.2 4.9 875.5 12.4 Q924.5 7.5 973.5 11.0 Q1015.0 4.1 1056.4 16.0 Q1091.0 12.4 1125.6 15.0 Q1150.1 5.6 1174.6 9.7 Q1187.3 3.9 1200.0 14.0 L1200 30 Z"/>';
-    kop.appendChild(laag);
-  }
-
-  /* Sneeuwkapjes op de letters van het grote DEES-logo (homepage). Het logo is een
-     CSS-mask, dus de kapjes liggen als los SVG'tje precies over het logo heen;
-     de vormen volgen de bovenrand van de letters (zelfde viewBox als het logo). */
-  var logo = document.querySelector(".hero__logo");
-  if (logo) {
-    var houder = document.createElement("div");
-    houder.className = "kerst-logo";
-    logo.parentNode.insertBefore(houder, logo);
-    houder.appendChild(logo);
-    var kapjes = document.createElementNS(NS, "svg");
-    kapjes.setAttribute("class", "kerst-kapjes");
-    kapjes.setAttribute("viewBox", "0 0 984.273 463.58");
-    kapjes.setAttribute("aria-hidden", "true");
-    kapjes.innerHTML = 
-      '<path d="M118 33 L122 25.6 L126 19.4 L130 14.6 L134 9.1 L138 3.8 L142 0.7 L146 -2.3 L150 -5 L154 -6.5 L158 -7.9 L162 -9.2 L166 -9.3 L170 -10.3 L174 -11.3 L178 -12.2 L182 -12.1 L186 -12.1 L190 -11.2 L194 -12.3 L198 -13.5 L202 -14.9 L206 -15.4 L210 -16 L214 -15.7 L218 -15.4 L222 -15.2 L226 -16 L230 -17.7 L234 -18.4 L238 -17.9 L242 -18.3 L246 -17.6 L250 -16.6 L254 -15.4 L258 -14.1 L262 -12.6 L266 -10.9 L270 -10 L274 -8 L278 -6 L282 -2.8 L286 -0.7 L290 2.4 L294 4.6 L298 8.7 L302 11.7 L306 15.8 L310 18.8 L314 22.8 L318 26 L322 31.3 L326 36 L330 44 L330 48 L326 44 L322 41 L318 37 L314 35 L310 32 L306 30 L302 27 L298 25 L294 22 L290 21 L286 19 L282 18 L278 16 L274 15 L270 14 L266 14 L262 13 L258 12 L254 11 L250 10 L246 9 L242 8 L238 8 L234 7 L230 7 L226 8 L222 8 L218 7 L214 6 L210 5 L206 5 L202 5 L198 6 L194 7 L190 8 L186 7 L182 7 L178 7 L174 8 L170 9 L166 10 L162 10 L158 11 L154 12 L150 13 L146 15 L142 17 L138 19 L134 23 L130 27 L126 30 L122 34 L118 37 Z"/>'
-      + '<path d="M420 58 L424 50.5 L428 46.3 L432 42.5 L436 40.1 L440 37.1 L444 33.4 L448 29.9 L452 26.7 L456 24.7 L460 23.7 L464 21.8 L468 20.7 L472 19.5 L476 18 L480 15.4 L484 12.6 L488 11.7 L492 9.9 L496 8.1 L500 7.5 L504 6.1 L508 6.1 L512 6.4 L516 7.1 L520 8 L524 10.2 L528 11.5 L532 12.8 L536 14.2 L540 16.5 L544 17.7 L548 20 L552 23.3 L556 27 L560 34 L560 38 L556 35 L552 33 L548 31 L544 30 L540 30 L536 29 L532 29 L528 29 L524 29 L520 28 L516 28 L512 28 L508 28 L504 28 L500 29 L496 29 L492 30 L488 31 L484 31 L480 33 L476 35 L472 36 L468 37 L464 38 L460 40 L456 41 L452 43 L448 46 L444 49 L440 52 L436 54 L432 55 L428 57 L424 59 L420 62 Z"/>'
-      + '<path d="M668 25 L672 19.3 L676 14.9 L680 12.2 L684 11.1 L688 9.5 L692 9.3 L696 8.4 L700 7.6 L704 5.5 L708 5.2 L712 4.5 L716 3.5 L720 3.3 L724 2.2 L728 1.4 L732 0 L736 1.3 L740 2.1 L744 4.4 L748 8 L752 11.7 L756 15.3 L760 18.8 L764 22.3 L768 27 L772 33 L772 37 L768 35 L764 32 L760 30 L756 28 L752 26 L748 24 L744 22 L740 21 L736 21 L732 20 L728 21 L724 21 L720 21 L716 20 L712 20 L708 20 L704 20 L700 22 L696 23 L692 24 L688 24 L684 25 L680 25 L676 26 L672 28 L668 29 Z"/>'
-      + '<path d="M830 9 L834 0.3 L838 -3.5 L842 -6.6 L846 -8.2 L850 -9.2 L854 -10.6 L858 -11.7 L862 -12.5 L866 -13.3 L870 -13.3 L874 -13.6 L878 -13.2 L882 -14.3 L886 -15.6 L890 -15.9 L894 -17.2 L898 -17.2 L902 -16.7 L906 -15.5 L910 -12.8 L914 -10.5 L918 -5.8 L922 -1.9 L926 3 L930 5.9 L934 9.6 L938 13.3 L942 18.1 L946 23.6 L946 31 L942 28 L938 25 L934 23 L930 21 L926 20 L922 17 L918 15 L914 12 L910 11 L906 9 L902 8 L898 7 L894 6 L890 6 L886 5 L882 5 L878 5 L874 4 L870 4 L866 4 L862 5 L858 6 L854 7 L850 8 L846 8 L842 8 L838 9 L834 10 L830 13 Z"/>';
-    houder.appendChild(kapjes);
-    var legKapjes = function () {
-      kapjes.style.left = logo.offsetLeft + "px";
-      kapjes.style.top = logo.offsetTop + "px";
-      kapjes.style.width = logo.offsetWidth + "px";
-      kapjes.style.height = logo.offsetHeight + "px";
-    };
-    legKapjes();
-    window.addEventListener("resize", legKapjes);
-    window.addEventListener("load", legKapjes);
-    css.addEventListener("load", legKapjes);
-  }
-
   if (nu > BESTELLEN_TOT.getTime() || !window.HTMLDialogElement) return;
 
   var BRODEN = [
