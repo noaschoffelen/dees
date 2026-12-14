@@ -84,6 +84,19 @@ html.kerst-open { overflow: hidden; }
   font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.25rem; line-height: 1;
   transform: rotate(8deg); box-shadow: 4px 4px 0 var(--ink);
 }
+/* sneeuwkapje op het rondje: wit met dezelfde zwarte lijn, het bedekt de bovenrand */
+.kerst__stempel::before, .kerst__stempel::after {
+  content: ""; position: absolute; pointer-events: none;
+  background: var(--paper); border: 3px solid var(--ink); border-bottom: 0;
+}
+.kerst__stempel::before {
+  left: 8%; right: 14%; top: -9px; height: 20px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.kerst__stempel::after {
+  left: 50%; right: 4%; top: -3px; height: 15px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
 .kerst__stempel span { display: block; font-size: .62rem; letter-spacing: .08em; color: var(--ink); margin-bottom: .2rem; }
 
 @media (max-width: 599px) {
@@ -92,6 +105,7 @@ html.kerst-open { overflow: hidden; }
   .kerst__stempel {
     position: static; width: auto; height: auto; display: inline-flex; align-items: baseline; gap: .45em;
     margin-top: 1rem; padding: .45em .95em .4em; border-radius: 100px; font-size: 1.05rem; transform: rotate(-2deg);
+    position: relative; top: auto; right: auto;
   }
   .kerst__stempel span { display: inline; margin: 0; font-size: .7rem; }
 }
