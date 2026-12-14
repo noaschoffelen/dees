@@ -18,12 +18,35 @@
 
   /* ---------- Sneeuw in de bovenste (gekleurde) sectie van de pagina ---------- */
   var kop = document.querySelector("main > section:first-of-type, .hero, .page-hero, .beeld-hero, .makers-hero");
+  /* Losse vlokjes met elk een eigen plek, grootte, snelheid en zwiep: geen herkenbaar raster. */
+  function maakSneeuw(laag, aantal) {
+    var r = Math.random;
+    for (var i = 0; i < aantal; i++) {
+      var v = document.createElement("i");
+      var duur = 14 + r() * 16;
+      v.style.cssText =
+        "--x:" + (r() * 100).toFixed(2) + "%;" +
+        "--y:" + (r() * 100).toFixed(2) + "%;" +
+        "--g:" + (2 + r() * 3.5).toFixed(1) + "px;" +
+        "--o:" + (0.35 + r() * 0.55).toFixed(2) + ";" +
+        "--zw:" + ((r() - 0.5) * 60).toFixed(0) + "px;" +
+        "--duur:" + duur.toFixed(1) + "s;" +
+        "--wacht:-" + (r() * duur).toFixed(1) + "s";
+      laag.appendChild(v);
+    }
+  }
+  function zetHoogte(laag, bron) { laag.style.setProperty("--h", (bron || laag).offsetHeight + "px"); }
+
   if (kop) {
     var sneeuw = document.createElement("div");
     sneeuw.className = "kerst-sneeuw";
     sneeuw.setAttribute("aria-hidden", "true");
     kop.classList.add("kerst-sneeuw-kop");
     kop.appendChild(sneeuw);
+    maakSneeuw(sneeuw, window.innerWidth < 600 ? 28 : 60);
+    zetHoogte(sneeuw, kop);
+    window.addEventListener("resize", function () { zetHoogte(sneeuw, kop); });
+    window.addEventListener("load", function () { zetHoogte(sneeuw, kop); });
   }
 
   if (nu > BESTELLEN_TOT.getTime() || !window.HTMLDialogElement) return;
@@ -85,6 +108,9 @@
       '<button type="button" class="btn btn--red kerst__dicht">Sluiten</button>' +
     '</div>';
   document.body.appendChild(dialog);
+
+  var popSneeuw = dialog.querySelector(".kerst__sneeuw");
+  maakSneeuw(popSneeuw, 26);
 
   var form = dialog.querySelector("form");
   var status = dialog.querySelector(".kerst__status");
