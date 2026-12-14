@@ -112,7 +112,7 @@
     '<button type="button" class="kerst__sluit" aria-label="Sluiten">×</button>' +
     '<div class="kerst__kop">' +
       '<p class="kerst__kicker">Kerst bij Dees</p>' +
-      '<h2 id="kerst-titel" class="kerst__titel">Bestel je<br>kerstbrood</h2>' +
+      '<h2 id="kerst-titel" class="kerst__titel">Bestel je brood<br>voor kerst</h2>' +
       '<p class="kerst__intro">Vers zuurdesembrood uit onze eigen bakkerij voor de kerstdagen. ' +
         'Je haalt het op <strong>donderdag 24 december</strong> bij Dees, Korte Tuinstraat 22. Betalen doe je bij het ophalen. Bestellen kan tot en met zondag 20 december.</p>' +
       '<p class="kerst__stempel" aria-hidden="true"><span>Ophalen</span>24 dec</p>' +
@@ -249,7 +249,7 @@
   teaser.className = "kerst-teaser";
   teaser.innerHTML =
     '<span class="kerst-teaser__ster" aria-hidden="true">✦</span>' +
-    '<span><strong>Kerstbrood bestellen</strong><span class="kerst-teaser__sub">Ophalen op 24 december</span></span>';
+    '<span><strong>Bestel je brood voor kerst</strong><span class="kerst-teaser__sub">Ophalen op 24 december</span></span>';
   document.body.appendChild(teaser);
   function verbergTeaser() { teaser.classList.remove("is-zichtbaar"); }
   function toonTeaser() { teaser.classList.add("is-zichtbaar"); }

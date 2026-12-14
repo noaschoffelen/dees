@@ -306,6 +306,10 @@ the `/Users/noa/ Dees/Website` folder name).
 
 ## Kerstbrood bestellen (tijdelijk, december 2026)
 
+User-facing wording is "brood voor kerst" — never "kerstbrood" (that suggests a kerststol).
+The `kerstbrood` name only survives in file names, the API route and the shareable
+`/kerstbrood` + `#kerstbrood` URLs (a QR code already points there — don't rename them).
+
 `js/kerstbrood.js` (loaded after `main.js` on every page except privacy) builds a permanent
 (non-dismissable) order button bottom-left + a `<dialog>` order pop-up (auto-opens once per
 visit, 1.5 s after landing — sessionStorage) and injects its own `css/kerstbrood.css`.

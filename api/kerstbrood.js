@@ -135,7 +135,7 @@ module.exports = async function handler(req, res) {
       from: `${naamVeilig} <${FROM_ADDRESS}>`,
       to: [TO],
       reply_to: email,
-      subject: `Kerstbrood bestelling ${bestelnummer} — ${naamVeilig}`,
+      subject: `Bestelling brood voor kerst ${bestelnummer} — ${naamVeilig}`,
       text:
         (inSheet ? "" : `LET OP: deze bestelling is NIET in de spreadsheet gekomen, zet hem er zelf in.\n(Technische reden: ${sheetFout})\n\n`) +
         `Bestelnummer: ${bestelnummer}\n` +
@@ -161,7 +161,7 @@ module.exports = async function handler(req, res) {
       from: `Dees <${FROM_ADDRESS}>`,
       to: [email],
       reply_to: TO,
-      subject: `Je kerstbrood bij Dees staat klaar op 24 december (${bestelnummer})`,
+      subject: `Je brood voor kerst bij Dees staat klaar op 24 december (${bestelnummer})`,
       text:
         `Hoi ${voornaam},\n\n` +
         `Dankjewel voor je bestelling! Dit hebben we voor je genoteerd:\n\n` +
