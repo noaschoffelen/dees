@@ -71,7 +71,7 @@
       '<p class="kerst__kicker">Kerst bij Dees</p>' +
       '<h2 id="kerst-titel" class="kerst__titel">Bestel je brood<br>voor kerst</h2>' +
       '<p class="kerst__intro">Vers zuurdesembrood uit onze eigen bakkerij voor de kerstdagen. ' +
-        'Je haalt het op <strong>donderdag 24 december</strong> bij Dees, Korte Tuinstraat 22. Betalen doe je bij het ophalen. Bestellen kan tot en met zondag 20 december.</p>' +
+        'Je haalt het op <strong>donderdag 24 december</strong> tussen 10:00 en 16:00 bij Dees, Korte Tuinstraat 22. Betalen doe je bij het ophalen. Bestellen kan tot en met zondag 20 december.</p>' +
       '<p class="kerst__stempel" aria-hidden="true"><span>Ophalen</span>24 dec</p>' +
     '</div>' +
     '<form class="kerst__form" action="/api/kerstbrood" method="POST" novalidate>' +
@@ -186,7 +186,7 @@
           regels.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
           p.after(ul);
           var na = document.createElement("p");
-          na.textContent = "Bestelnummer " + (body.bestelnummer || "") + ". Je krijgt een bevestiging per mail. Ophalen en betalen op donderdag 24 december bij Dees.";
+          na.textContent = "Bestelnummer " + (body.bestelnummer || "") + ". Je krijgt een bevestiging per mail. Ophalen en betalen op donderdag 24 december tussen 10:00 en 16:00 bij Dees.";
           ul.after(na);
           form.hidden = true;
           klaar.hidden = false;
