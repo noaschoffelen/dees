@@ -1,0 +1,166 @@
+/* Kerstbrood bestellen — pop-up + teaser (tijdelijk, december 2026). Geladen door js/kerstbrood.js. */
+
+html.kerst-open { overflow: hidden; }
+
+/* ---------- Pop-up ---------- */
+.kerst {
+  width: min(680px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem);
+  padding: 0; border: 3px solid var(--ink); border-radius: var(--radius-lg);
+  background: var(--red); color: var(--paper);
+  box-shadow: 10px 12px 0 var(--ink);
+  overflow: auto; overscroll-behavior: contain;
+}
+.kerst::backdrop { background: rgba(26, 14, 22, .62); }
+.kerst[open] { animation: kerst-in .35s var(--ease); }
+@keyframes kerst-in { from { transform: translateY(16px); } to { transform: none; } }
+
+/* zachte, langzame sneeuw in de rode kop */
+.kerst__sneeuw {
+  position: absolute; inset: 0 0 auto 0; height: 340px; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(circle, var(--paper) 1.6px, transparent 2.2px),
+    radial-gradient(circle, var(--paper) 1px, transparent 1.6px);
+  background-size: 90px 90px, 55px 55px;
+  background-position: 0 0, 25px 35px;
+  animation: kerst-sneeuw 18s linear infinite;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+          mask-image: linear-gradient(#000 40%, transparent);
+}
+@keyframes kerst-sneeuw { to { background-position: 30px 90px, 5px 145px; } }
+
+.kerst__sluit {
+  position: absolute; top: .8rem; right: .8rem; z-index: 2;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 3px solid var(--ink); background: var(--paper); color: var(--ink);
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.kerst__sluit:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+
+.kerst__kop { position: relative; padding: clamp(1.6rem, 4vw, 2.4rem) clamp(1.3rem, 4vw, 2.4rem) 1.4rem; }
+.kerst__kicker {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  letter-spacing: .06em; font-size: .9rem; margin: 0 0 .4rem;
+}
+.kerst__kicker::before { content: "✦ "; }
+.kerst__titel {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: .95; margin: 0 0 .9rem; color: var(--paper);
+}
+.kerst__intro { max-width: 30em; margin: 0; padding-right: 5.5rem; }
+.kerst__stempel {
+  position: absolute; right: clamp(1rem, 4vw, 2rem); top: clamp(4.2rem, 10vw, 4.8rem);
+  width: 5.6rem; height: 5.6rem; margin: 0; border-radius: 50%;
+  display: grid; place-content: center; text-align: center;
+  background: var(--paper); color: var(--red); border: 3px solid var(--ink);
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.25rem; line-height: 1;
+  transform: rotate(8deg); box-shadow: 4px 4px 0 var(--ink);
+}
+.kerst__stempel span { display: block; font-size: .62rem; letter-spacing: .08em; color: var(--ink); margin-bottom: .2rem; }
+
+@media (max-width: 599px) {
+  .kerst__kop { padding-right: 3.8rem; }
+  .kerst__intro { padding-right: 0; }
+  .kerst__stempel {
+    position: static; width: auto; height: auto; display: inline-flex; align-items: baseline; gap: .45em;
+    margin-top: 1rem; padding: .45em .95em .4em; border-radius: 100px; font-size: 1.05rem; transform: rotate(-2deg);
+  }
+  .kerst__stempel span { display: inline; margin: 0; font-size: .7rem; }
+}
+
+/* formulierdeel op papier */
+.kerst__form, .kerst__klaar {
+  position: relative; background: var(--paper); color: var(--ink);
+  border-top: 3px solid var(--ink); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: clamp(1.3rem, 4vw, 2rem) clamp(1.3rem, 4vw, 2.4rem) clamp(1.4rem, 4vw, 2rem);
+  display: grid; gap: 1.1rem;
+}
+.kerst__broden { border: 0; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.kerst__broden legend {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.15rem; margin-bottom: .7rem; padding: 0;
+}
+.kerst__brood {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem .8rem .7rem 1.1rem; border: 3px solid var(--ink); border-radius: 16px;
+  background: var(--paper); transition: background .2s var(--ease), box-shadow .2s var(--ease);
+}
+.kerst__brood.is-gekozen { background: var(--blue); box-shadow: 4px 4px 0 var(--ink); }
+.kerst__brood label { display: grid; cursor: pointer; }
+.kerst__brood-naam { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.1rem; line-height: 1.1; }
+.kerst__brood-gewicht { font-size: .9rem; opacity: .75; }
+
+.kerst__stepper { display: flex; align-items: center; gap: .35rem; flex-shrink: 0; }
+.kerst__stepper button {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 3px solid var(--ink);
+  background: var(--paper); color: var(--ink); font-size: 1.3rem; font-weight: 800; line-height: 1; cursor: pointer;
+}
+.kerst__stepper button:hover { background: var(--red); color: var(--paper); }
+.kerst__stepper button:focus-visible, .kerst__stepper input:focus { outline: 3px solid var(--red); outline-offset: 1px; }
+.kerst__stepper input {
+  width: 2.8rem; height: 2.4rem; text-align: center; padding: 0;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 10px; background: var(--paper);
+  -moz-appearance: textfield; appearance: textfield;
+}
+.kerst__stepper input::-webkit-outer-spin-button, .kerst__stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.kerst__velden { display: grid; gap: .9rem; }
+@media (min-width: 600px) {
+  .kerst__velden { grid-template-columns: 1fr 1fr; }
+  .kerst__velden .field:first-child, .kerst__opmerking { grid-column: 1 / -1; }
+}
+.kerst__velden .field input, .kerst__velden .field textarea { padding: .7em .9em; }
+.kerst__velden .field textarea { min-height: 0; }
+.kerst__opmerking label span { text-transform: none; font-weight: 400; opacity: .7; }
+
+.kerst__knop { justify-self: start; cursor: pointer; }
+.kerst__knop:disabled { opacity: .6; cursor: progress; }
+.kerst__status { margin: 0; min-height: 1.2em; font-weight: 800; }
+.kerst__status:empty { display: none; }
+.kerst__status.is-fout { color: var(--red); }
+.kerst__noot { margin: 0; font-size: .85rem; opacity: .75; }
+.kerst__noot a { text-decoration: underline; }
+
+.kerst__klaar { gap: .8rem; }
+.kerst__klaar:focus { outline: none; }
+.kerst__klaar .kerst__titel { color: var(--red); }
+.kerst__klaar p, .kerst__klaar ul { margin: 0; }
+.kerst__klaar ul { padding-left: 1.2em; font-weight: 800; }
+.kerst__dicht { justify-self: start; margin-top: .6rem; cursor: pointer; }
+
+/* ---------- Teaser linksonder ---------- */
+.kerst-teaser {
+  position: fixed; z-index: 79; left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: stretch;
+  background: var(--paper); color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink);
+  transform: translateY(30px); opacity: 0; pointer-events: none;
+  transition: transform .45s var(--ease), opacity .35s var(--ease), box-shadow .15s;
+}
+.kerst-teaser.is-zichtbaar { transform: none; opacity: 1; pointer-events: auto; }
+.kerst-teaser:hover { box-shadow: 8px 8px 0 var(--ink); }
+.kerst-teaser__link { display: flex; align-items: center; gap: .7rem; padding: .75rem .4rem .75rem 1rem; color: inherit; text-decoration: none; }
+.kerst-teaser__link strong { display: block; color: var(--red); font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1rem; line-height: 1.05; }
+.kerst-teaser__sub { display: block; font-size: .85rem; opacity: .9; }
+.kerst-teaser__ster { color: var(--red); font-size: 1.5rem; line-height: 1; animation: kerst-ster 3.5s ease-in-out infinite; }
+@keyframes kerst-ster { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.15) rotate(12deg); } }
+.kerst-teaser__weg {
+  border: 0; background: transparent; color: inherit; cursor: pointer;
+  font-size: 1.3rem; line-height: 1; padding: 0 .8rem; opacity: .8;
+}
+.kerst-teaser__weg:hover { opacity: 1; }
+.kerst-teaser__link:focus-visible, .kerst-teaser__weg:focus-visible { outline: 3px solid var(--red); outline-offset: -4px; border-radius: 14px; }
+
+/* Mobiel: pagina's met een eigen zwevende knop (vergaderen, werkplekken) → teaser erboven */
+@media (max-width: 599px) {
+  .kerst-teaser { right: var(--gutter); }
+  .kerst-teaser__link { flex: 1; }
+  body:has(.zwevende-knop[data-zichtbaar="true"]) .kerst-teaser { bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kerst[open], .kerst__sneeuw, .kerst-teaser__ster { animation: none; }
+  .kerst-teaser { transition: opacity .2s; transform: none; }
+}
+
+.kerst [hidden] { display: none !important; }

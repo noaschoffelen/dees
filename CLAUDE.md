@@ -96,6 +96,7 @@ vercel.json            cleanUrls + trailingSlash + security headers (CSP etc.) c
 api/
   ateliers-contact.js   Serverless function behind the ateliers/bureau contact form (see below)
   crew-apply.js         Serverless function behind the sollicitatie form (see below)
+  kerstbrood.js         Christmas bread orders → Google Sheet + mails (see "Kerstbrood bestellen")
   vergaderen-contact.js Serverless function behind the vergaderen booking-request form (see
                         below) — temporary stand-in until the client's own booking/
                         reservation system is wired in; vergaderen.html has a
@@ -302,6 +303,21 @@ visually hidden, `tabindex="-1"`) — a filled-in honeypot makes the handler ret
 (`RESEND_API_KEY="re_..." vercel dev`) since `vercel dev` has not reliably picked up
 `.env.local` in this project (root cause not fully confirmed — possibly the space in
 the `/Users/noa/ Dees/Website` folder name).
+
+## Kerstbrood bestellen (tijdelijk, december 2026)
+
+`js/kerstbrood.js` (loaded after `main.js` on every page except privacy) builds a small
+teaser bottom-left + a `<dialog>` order pop-up and injects its own `css/kerstbrood.css`.
+Any link to `#kerstbrood` opens it (so `deestilburg.nl/#kerstbrood` is shareable; the
+homepage Brood pop-up links to it). Breads: Blond (800 g), Pitten & Zaden (800 g),
+Volkoren, each with an amount (0–20). Pickup + payment on **donderdag 24 december**.
+It posts to `api/kerstbrood.js`, which (1) appends a row to the client's Google Sheet via
+an Apps Script web app (`docs/kerstbrood-apps-script.gs` — maps sheet columns by their
+header names; `docs/` is kept off the live site via `.vercelignore`), (2) mails
+info@ (with a warning if the sheet write failed), (3) sends the customer a confirmation.
+Env vars: `KERSTBROOD_SHEET_URL`, `KERSTBROOD_SHEET_GEHEIM` (+ `RESEND_API_KEY`).
+`BESTELLEN_TOT` (in both the JS and the API) closes ordering; after that nothing shows.
+Remove the script tags + files after Christmas.
 
 ## Adres
 
