@@ -319,7 +319,9 @@ info@ (with a warning if the sheet write failed), (3) sends the customer a confi
 Env vars: `KERSTBROOD_SHEET_URL`, `KERSTBROOD_SHEET_GEHEIM` (+ `RESEND_API_KEY`).
 `BESTELLEN_TOT` (in both the JS and the API) closes ordering; after that nothing shows.
 The same script also lets gentle snow fall in the top (coloured) section of every page
-(`.kerst-sneeuw`, behind the content) until `SNEEUW_TOT` (26 December).
+(`.kerst-sneeuw` random flakes, behind the content), a thin wavy snow bank at its bottom
+(`.kerst-sneeuwlaag`) and snow caps on the letters of the homepage DEES logo (`.kerst-kapjes`,
+an SVG overlay traced from the wordmark's top edge) until `SNEEUW_TOT` (26 December).
 Remove the script tags + files after Christmas.
 
 ## Adres

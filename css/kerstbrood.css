@@ -10,6 +10,19 @@ html.kerst-open { overflow: hidden; }
 .kerst-sneeuw { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .kerst-sneeuw-kop:not(.hero) > .kerst-sneeuw { z-index: -1; }
 
+/* dun sneeuwlaagje onderin */
+.kerst-sneeuwlaag {
+  position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; pointer-events: none;
+  width: 100%; height: clamp(10px, 1.6vw, 20px); fill: var(--paper);
+}
+.kerst-sneeuw-kop:not(.hero) > .kerst-sneeuwlaag { z-index: -1; }
+
+/* sneeuwkapjes op het homepage-logo */
+.kerst-logo { position: relative; }
+.kerst-kapjes { position: absolute; overflow: visible; pointer-events: none; fill: var(--paper); }
+/* rood thema: het logo is zelf al papierkleur, kapjes dan net iets blauwig-wit zodat ze zichtbaar blijven */
+:root[data-hero="rood"] .kerst-kapjes { fill: #eef6fd; filter: drop-shadow(0 2px 0 rgba(0,0,0,.12)); }
+
 /* één vlokje (ook gebruikt in de pop-up) */
 .kerst-sneeuw i, .kerst__sneeuw i {
   position: absolute; top: -10px; left: var(--x);
