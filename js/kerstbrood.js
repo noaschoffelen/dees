@@ -178,9 +178,17 @@
     var a = e.target.closest('a[href$="#kerstbrood"]');
     if (a) open(e);
   });
-  /* direct via de link openen: pas als de stijl er is, anders flitst hij ongestyled */
+  /* Openen pas als de stijl er is, anders flitst hij ongestyled.
+     Via de link (#kerstbrood) meteen; verder één keer per bezoek automatisch,
+     kort na binnenkomst (sessionStorage: niet op elke pagina opnieuw). */
+  function zodraStijlKlaar(fn) { if (css.sheet) fn(); else css.addEventListener("load", fn); }
+  var AL_GETOOND = "dees-kerstbrood-getoond";
+  var getoond = false;
+  try { getoond = sessionStorage.getItem(AL_GETOOND) === "1"; sessionStorage.setItem(AL_GETOOND, "1"); } catch (_) { getoond = true; }
   if (location.hash === "#kerstbrood") {
-    if (css.sheet) open(); else css.addEventListener("load", function () { open(); });
+    zodraStijlKlaar(function () { open(); });
+  } else if (!getoond) {
+    zodraStijlKlaar(function () { setTimeout(function () { if (!dialog.open) open(); }, 1500); });
   }
   window.addEventListener("hashchange", function () { if (location.hash === "#kerstbrood") open(); });
 })();
