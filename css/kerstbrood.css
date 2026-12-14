@@ -96,24 +96,6 @@ html.kerst-open { overflow: hidden; }
   .kerst__stempel span { display: inline; margin: 0; font-size: .7rem; }
 }
 
-/* sneeuwkapje op 'Bestel' (altijd de eerste regel, dus ruimte erboven) */
-.kerst__kapje { position: relative; display: inline-block; }
-.kerst__kapje::before, .kerst__kapje::after {
-  content: ""; position: absolute; pointer-events: none;
-  background: #eaf4fc; border-radius: 50% 50% 40% 40% / 100% 100% 25% 25%;
-  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .18));
-}
-.kerst__kapje::before { left: 4%; width: 46%; top: -.13em; height: .24em; }
-.kerst__kapje::after  { left: 46%; width: 40%; top: -.08em; height: .18em; }
-
-/* sneeuwlaagje dat bovenop het witte formulierdeel ligt */
-.kerst__form::before, .kerst__klaar::before {
-  content: ""; position: absolute; left: 1.2rem; right: 1.2rem; top: -15px; height: 14px;
-  background: var(--paper); pointer-events: none;
-  -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 30" preserveAspectRatio="none"%3E%3Cpath d="M0 30 L0 12.6 Q27.4 7.2 54.8 16.2 Q79.7 10.8 104.5 14.9 Q138.9 6.1 173.3 9.6 Q212.3 4.5 251.3 9.4 Q287.9 5.1 324.5 9.8 Q349.9 6.3 375.3 13.7 Q424.7 4.4 474.1 10.4 Q503.9 4.9 533.6 15.9 Q586.9 12.1 640.2 15.3 Q675.6 10.5 711.0 19.7 Q735.0 13.8 759.0 18.4 Q790.9 4.2 822.8 10.6 Q849.2 4.9 875.5 12.4 Q924.5 7.5 973.5 11.0 Q1015.0 4.1 1056.4 16.0 Q1091.0 12.4 1125.6 15.0 Q1150.1 5.6 1174.6 9.7 Q1187.3 3.9 1200.0 14.0 L1200 30 Z"/%3E%3C/svg%3E') 0 0 / 100% 100% no-repeat;
-          mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 30" preserveAspectRatio="none"%3E%3Cpath d="M0 30 L0 12.6 Q27.4 7.2 54.8 16.2 Q79.7 10.8 104.5 14.9 Q138.9 6.1 173.3 9.6 Q212.3 4.5 251.3 9.4 Q287.9 5.1 324.5 9.8 Q349.9 6.3 375.3 13.7 Q424.7 4.4 474.1 10.4 Q503.9 4.9 533.6 15.9 Q586.9 12.1 640.2 15.3 Q675.6 10.5 711.0 19.7 Q735.0 13.8 759.0 18.4 Q790.9 4.2 822.8 10.6 Q849.2 4.9 875.5 12.4 Q924.5 7.5 973.5 11.0 Q1015.0 4.1 1056.4 16.0 Q1091.0 12.4 1125.6 15.0 Q1150.1 5.6 1174.6 9.7 Q1187.3 3.9 1200.0 14.0 L1200 30 Z"/%3E%3C/svg%3E') 0 0 / 100% 100% no-repeat;
-}
-
 /* formulierdeel op papier */
 .kerst__form, .kerst__klaar {
   position: relative; background: var(--paper); color: var(--ink);
