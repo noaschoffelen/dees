@@ -19,7 +19,7 @@ const OPHALEN = "donderdag 24 december";
 const BRODEN = [
   { key: "blond", naam: "Blond (800 g)" },
   { key: "pittenZaden", naam: "Pitten & Zaden (800 g)" },
-  { key: "volkoren", naam: "Volkoren" },
+  { key: "volkoren", naam: "Volkoren (800 g)" },
 ];
 const MAX_PER_BROOD = 20;
 

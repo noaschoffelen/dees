@@ -31,7 +31,7 @@ var KOLOMMEN = {
   opmerking: ['opmerking', 'opmerkingen', 'notitie', 'notities', 'bericht', 'toelichting'],
   ophalen: ['ophalen', 'ophaaldatum', 'ophaaldag', 'afhalen']
 };
-var BROODNAMEN = { blond: 'Blond (800g)', pittenZaden: 'Pitten & Zaden (800g)', volkoren: 'Volkoren' };
+var BROODNAMEN = { blond: 'Blond (800g)', pittenZaden: 'Pitten & Zaden (800g)', volkoren: 'Volkoren (800g)' };
 
 function norm_(s) {
   return String(s).toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');

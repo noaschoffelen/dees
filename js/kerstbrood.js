@@ -12,7 +12,7 @@
   var BRODEN = [
     { key: "blond", naam: "Blond", gewicht: "800 g" },
     { key: "pittenZaden", naam: "Pitten & Zaden", gewicht: "800 g" },
-    { key: "volkoren", naam: "Volkoren", gewicht: "" }
+    { key: "volkoren", naam: "Volkoren", gewicht: "800 g" }
   ];
   var MAX = 20;
   var WEG_KEY = "dees-kerstbrood-teaser-weg";

@@ -310,7 +310,7 @@ the `/Users/noa/ Dees/Website` folder name).
 teaser bottom-left + a `<dialog>` order pop-up and injects its own `css/kerstbrood.css`.
 Any link to `#kerstbrood` opens it (so `deestilburg.nl/#kerstbrood` is shareable; the
 homepage Brood pop-up links to it). Breads: Blond (800 g), Pitten & Zaden (800 g),
-Volkoren, each with an amount (0–20). Pickup + payment on **donderdag 24 december**.
+Volkoren (800 g), each with an amount (0–20). Pickup + payment on **donderdag 24 december**.
 It posts to `api/kerstbrood.js`, which (1) appends a row to the client's Google Sheet via
 an Apps Script web app (`docs/kerstbrood-apps-script.gs` — maps sheet columns by their
 header names; `docs/` is kept off the live site via `.vercelignore`), (2) mails
