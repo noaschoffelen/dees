@@ -13,7 +13,7 @@ const TO = "info@deestilburg.nl";
 const FROM_ADDRESS = "info@deestilburg.nl";
 
 /* Na dit moment neemt de site geen bestellingen meer aan (ook ingesteld in js/kerstbrood.js). */
-const BESTELLEN_TOT = new Date("2026-12-22T23:59:59+01:00");
+const BESTELLEN_TOT = new Date("2026-12-20T23:59:59+01:00");
 const OPHALEN = "donderdag 24 december";
 
 const BRODEN = [

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var BESTELLEN_TOT = new Date("2026-12-22T23:59:59+01:00"); /* ook in api/kerstbrood.js */
+  var BESTELLEN_TOT = new Date("2026-12-20T23:59:59+01:00"); /* ook in api/kerstbrood.js */
   if (Date.now() > BESTELLEN_TOT.getTime() || !window.HTMLDialogElement) return;
 
   var BRODEN = [
