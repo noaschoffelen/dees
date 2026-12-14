@@ -2,6 +2,24 @@
 
 html.kerst-open { overflow: hidden; }
 
+/* ---------- Sneeuw in de header van elke pagina (t/m 26 december) ---------- */
+.kerst-sneeuw-kop { position: relative; overflow: hidden; }
+/* achter de inhoud (foto's, tekst) maar boven de achtergrondkleur; niet op de homepage-hero,
+   want daar zitten de vaste pop-ups (Brood/Ateliers/Koffie) in die boven alles moeten blijven */
+.kerst-sneeuw-kop:not(.hero) { z-index: 0; }
+.kerst-sneeuw {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(circle, var(--paper) 2px, transparent 2.6px),
+    radial-gradient(circle, var(--paper) 1.2px, transparent 1.8px),
+    radial-gradient(circle, var(--paper) 1.5px, transparent 2.1px);
+  background-size: 130px 130px, 70px 70px, 190px 190px;
+  background-position: 0 0, 33px 21px, 97px 151px;
+  animation: kerst-sneeuw-kop 30s linear infinite;
+}
+.kerst-sneeuw-kop:not(.hero) > .kerst-sneeuw { z-index: -1; }
+@keyframes kerst-sneeuw-kop { to { background-position: 130px 260px, 103px 161px, 97px 531px; } }
+
 /* ---------- Pop-up ---------- */
 .kerst {
   width: min(680px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem);
@@ -26,7 +44,7 @@ html.kerst-open { overflow: hidden; }
   -webkit-mask-image: linear-gradient(#000 40%, transparent);
           mask-image: linear-gradient(#000 40%, transparent);
 }
-@keyframes kerst-sneeuw { to { background-position: 30px 90px, 5px 145px; } }
+@keyframes kerst-sneeuw { to { background-position: 90px 180px, 80px 145px; } }
 
 .kerst__sluit {
   position: absolute; top: .8rem; right: .8rem; z-index: 2;
@@ -156,7 +174,7 @@ html.kerst-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kerst[open], .kerst__sneeuw, .kerst-teaser__ster { animation: none; }
+  .kerst[open], .kerst__sneeuw, .kerst-sneeuw, .kerst-teaser__ster { animation: none; }
   .kerst-teaser { transition: opacity .2s; transform: none; }
 }
 

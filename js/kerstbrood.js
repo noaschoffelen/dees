@@ -7,7 +7,26 @@
   "use strict";
 
   var BESTELLEN_TOT = new Date("2026-12-20T23:59:59+01:00"); /* ook in api/kerstbrood.js */
-  if (Date.now() > BESTELLEN_TOT.getTime() || !window.HTMLDialogElement) return;
+  var SNEEUW_TOT = new Date("2026-12-26T23:59:59+01:00");      /* sneeuw in de header t/m 2e kerstdag */
+  var nu = Date.now();
+  if (nu > SNEEUW_TOT.getTime()) return;
+
+  var css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "css/kerstbrood.css";
+  document.head.appendChild(css);
+
+  /* ---------- Sneeuw in de bovenste (gekleurde) sectie van de pagina ---------- */
+  var kop = document.querySelector("main > section:first-of-type, .hero, .page-hero, .beeld-hero, .makers-hero");
+  if (kop) {
+    var sneeuw = document.createElement("div");
+    sneeuw.className = "kerst-sneeuw";
+    sneeuw.setAttribute("aria-hidden", "true");
+    kop.classList.add("kerst-sneeuw-kop");
+    kop.appendChild(sneeuw);
+  }
+
+  if (nu > BESTELLEN_TOT.getTime() || !window.HTMLDialogElement) return;
 
   var BRODEN = [
     { key: "blond", naam: "Blond", gewicht: "800 g" },
@@ -15,11 +34,6 @@
     { key: "volkoren", naam: "Volkoren", gewicht: "800 g" }
   ];
   var MAX = 20;
-
-  var css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = "css/kerstbrood.css";
-  document.head.appendChild(css);
 
   var hand = '<img class="hand-inline" src="assets/img/hands/h-right.svg" alt="" style="filter:brightness(0) invert(1)">';
 
@@ -33,7 +47,7 @@
     '<div class="kerst__kop">' +
       '<p class="kerst__kicker">Kerst bij Dees</p>' +
       '<h2 id="kerst-titel" class="kerst__titel">Bestel je<br>kerstbrood</h2>' +
-      '<p class="kerst__intro">Vers brood uit onze eigen bakkerij voor de kerstdagen. ' +
+      '<p class="kerst__intro">Vers zuurdesembrood uit onze eigen bakkerij voor de kerstdagen. ' +
         'Je haalt het op <strong>donderdag 24 december</strong> bij Dees, Korte Tuinstraat 22. Betalen doe je bij het ophalen. Bestellen kan tot en met zondag 20 december.</p>' +
       '<p class="kerst__stempel" aria-hidden="true"><span>Ophalen</span>24 dec</p>' +
     '</div>' +
