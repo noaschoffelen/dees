@@ -44,16 +44,18 @@ async function stuurMail(body) {
 async function zetInSheet(rij) {
   const url = process.env.KERSTBROOD_SHEET_URL;
   if (!url) throw new Error("KERSTBROOD_SHEET_URL ontbreekt");
+  const geheim = process.env.KERSTBROOD_SHEET_GEHEIM || "";
+  if (!geheim) throw new Error("KERSTBROOD_SHEET_GEHEIM ontbreekt");
   const r = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ geheim: process.env.KERSTBROOD_SHEET_GEHEIM || "", ...rij }),
+    body: JSON.stringify({ geheim, ...rij }),
     redirect: "follow",
   });
   const tekst = await r.text();
   let antwoord;
   try { antwoord = JSON.parse(tekst); } catch { throw new Error(`Sheet gaf geen JSON (${r.status}): ${tekst.slice(0, 200)}`); }
-  if (!antwoord.ok) throw new Error(`Sheet weigerde: ${antwoord.error || "onbekend"}`);
+  if (!antwoord.ok) throw new Error(`Sheet weigerde: ${antwoord.error || "onbekend"} (geheim op de website is ${geheim.length} tekens)`);
 }
 
 module.exports = async function handler(req, res) {
