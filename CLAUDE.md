@@ -306,9 +306,9 @@ the `/Users/noa/ Dees/Website` folder name).
 
 ## Kerstbrood bestellen (tijdelijk, december 2026)
 
-`js/kerstbrood.js` (loaded after `main.js` on every page except privacy) builds a small
-teaser bottom-left + a `<dialog>` order pop-up and injects its own `css/kerstbrood.css`.
-Any link to `#kerstbrood` opens it (so `deestilburg.nl/#kerstbrood` is shareable; the
+`js/kerstbrood.js` (loaded after `main.js` on every page except privacy) builds a permanent
+(non-dismissable) order button bottom-left + a `<dialog>` order pop-up and injects its own `css/kerstbrood.css`.
+Any link to `#kerstbrood` opens it (shareable; `deestilburg.nl/kerstbrood` is the Instagram link — a redirect to `/#kerstbrood` in `vercel.json`; the
 homepage Brood pop-up links to it). Breads: Blond (800 g), Pitten & Zaden (800 g),
 Volkoren (800 g), each with an amount (0–20). Pickup + payment on **donderdag 24 december**.
 It posts to `api/kerstbrood.js`, which (1) appends a row to the client's Google Sheet via

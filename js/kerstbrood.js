@@ -15,7 +15,6 @@
     { key: "volkoren", naam: "Volkoren", gewicht: "800 g" }
   ];
   var MAX = 20;
-  var WEG_KEY = "dees-kerstbrood-teaser-weg";
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
@@ -152,7 +151,6 @@
           form.hidden = true;
           klaar.hidden = false;
           klaar.focus();
-          try { localStorage.setItem(WEG_KEY, "1"); } catch (_) {}
         });
       })
       .catch(function (err) {
@@ -162,25 +160,18 @@
       .finally(function () { knop.disabled = false; });
   });
 
-  /* ---------- Teaser linksonder ---------- */
-  var teaser = document.createElement("div");
+  /* ---------- Vaste knop linksonder (altijd zichtbaar tot de deadline) ---------- */
+  var teaser = document.createElement("a");
+  teaser.href = "#kerstbrood";
   teaser.className = "kerst-teaser";
   teaser.innerHTML =
-    '<a href="#kerstbrood" class="kerst-teaser__link"><span class="kerst-teaser__ster" aria-hidden="true">✦</span>' +
-      '<span><strong>Kerstbrood bestellen</strong><span class="kerst-teaser__sub">Ophalen op 24 december</span></span></a>' +
-    '<button type="button" class="kerst-teaser__weg" aria-label="Verberg">×</button>';
-
+    '<span class="kerst-teaser__ster" aria-hidden="true">✦</span>' +
+    '<span><strong>Kerstbrood bestellen</strong><span class="kerst-teaser__sub">Ophalen op 24 december</span></span>';
+  document.body.appendChild(teaser);
   function verbergTeaser() { teaser.classList.remove("is-zichtbaar"); }
-  var weg = false;
-  try { weg = localStorage.getItem(WEG_KEY) === "1"; } catch (_) {}
-  if (!weg) {
-    document.body.appendChild(teaser);
-    setTimeout(function () { if (!dialog.open) teaser.classList.add("is-zichtbaar"); }, 1200);
-    teaser.querySelector(".kerst-teaser__weg").addEventListener("click", function () {
-      verbergTeaser();
-      try { localStorage.setItem(WEG_KEY, "1"); } catch (_) {}
-    });
-  }
+  function toonTeaser() { teaser.classList.add("is-zichtbaar"); }
+  setTimeout(function () { if (!dialog.open) toonTeaser(); }, 800);
+  dialog.addEventListener("close", toonTeaser);
 
   /* Alle links naar #kerstbrood openen de pop-up */
   document.addEventListener("click", function (e) {
