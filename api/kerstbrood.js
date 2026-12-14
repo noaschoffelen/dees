@@ -114,6 +114,7 @@ module.exports = async function handler(req, res) {
 
   /* 1. Spreadsheet */
   let inSheet = true;
+  let sheetFout = "";
   try {
     await zetInSheet({
       bestelnummer, tijdstip, naam: String(naam).slice(0, 80), email, telefoon: telefoonKort,
@@ -121,6 +122,7 @@ module.exports = async function handler(req, res) {
     });
   } catch (err) {
     inSheet = false;
+    sheetFout = String((err && err.message) || err).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 300);
     console.error("Kerstbrood sheet:", err);
   }
 
@@ -133,7 +135,7 @@ module.exports = async function handler(req, res) {
       reply_to: email,
       subject: `Kerstbrood bestelling ${bestelnummer} — ${naamVeilig}`,
       text:
-        (inSheet ? "" : "LET OP: deze bestelling is NIET in de spreadsheet gekomen, zet hem er zelf in.\n\n") +
+        (inSheet ? "" : `LET OP: deze bestelling is NIET in de spreadsheet gekomen, zet hem er zelf in.\n(Technische reden: ${sheetFout})\n\n`) +
         `Bestelnummer: ${bestelnummer}\n` +
         `Naam: ${naam}\nE-mail: ${email}\nTelefoon: ${telefoonKort}\n\n` +
         `${regels.join("\n")}\n(totaal ${totaal} ${totaal === 1 ? "brood" : "broden"})\n\n` +
