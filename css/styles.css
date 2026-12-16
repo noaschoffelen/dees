@@ -258,6 +258,14 @@ p { margin: 0 0 1em; }
   position: absolute; right: var(--gutter); bottom: var(--gutter); z-index: 3;
   font-weight: 700; letter-spacing: .02em; color: var(--hero-addr); margin: 0;
 }
+/* tijdelijke, brede melding boven de homepage-hero (bijv. sluiting feestdagen) */
+.sluit-balk {
+  margin: 0; padding: .85em var(--gutter); text-align: center;
+  background: var(--ink); color: var(--paper);
+  font-weight: 800; text-transform: uppercase; letter-spacing: .03em; line-height: 1.25;
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+}
+.sluit-balk strong:first-child { color: var(--red); margin-right: .35em; }
 .hero__scroll-hint { display: none; }
 @media (max-width: 700px) {
   /* Hero + marquee samen precies één scherm hoog, marquee altijd volledig zichtbaar

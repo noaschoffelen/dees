@@ -329,7 +329,7 @@ only the falling background snow stays.
 Remove the script tags + files after Christmas.
 
 Holiday closure 25 Dec–3 Jan: `.sluiting` notices next to the opening hours (every footer,
-contact hero + tile, homepage "Ken je Dees") carry `data-tot`; `main.js` removes any
+contact hero + tile, homepage "Ken je Dees", and a big `.sluit-balk` bar above the homepage hero) carry `data-tot`; `main.js` removes any
 `[data-tot]` element once that date has passed, so they vanish on their own.
 
 ## Adres
