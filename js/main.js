@@ -6,6 +6,12 @@
   var jaar = document.getElementById("jaar");
   if (jaar) jaar.textContent = new Date().getFullYear();
 
+  // Tijdelijke meldingen (bijv. sluiting rond de feestdagen) verdwijnen vanzelf na data-tot
+  document.querySelectorAll("[data-tot]").forEach(function (el) {
+    var tot = Date.parse(el.getAttribute("data-tot"));
+    if (tot && Date.now() > tot) el.remove();
+  });
+
   /* ---- Mobiel menu ---- */
   var toggle = document.querySelector(".nav__toggle");
   var menu = document.getElementById("mobile-menu");

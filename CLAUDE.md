@@ -328,6 +328,10 @@ The client tried snow banks, snow caps on the logo/title/stamp and rejected them
 only the falling background snow stays.
 Remove the script tags + files after Christmas.
 
+Holiday closure 25 Dec–3 Jan: `.sluiting` notices next to the opening hours (every footer,
+contact hero + tile, homepage "Ken je Dees") carry `data-tot`; `main.js` removes any
+`[data-tot]` element once that date has passed, so they vanish on their own.
+
 ## Adres
 
 Dees is two buildings joined into one: the bakery, horeca and meeting room are at
